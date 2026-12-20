@@ -1,0 +1,171 @@
+# 官方網域白名單（防詐守門員）。格式見 core/src/main/kotlin/tw/antifraud/core/OfficialList.kt
+# 查證方式：公告＝官網公告或防詐頁明列；官網連結＝官網首頁或公告頁實際連到；短網址＝官網使用的自有短網址；
+# 憑證紀錄＝crt.sh 公開憑證紀錄中，憑證上的公司名稱（O）是該業者
+version	20261220
+brand	中華電信	chunghwatelecom,chunghwa-tel,hinet,emome,cht-tw,chttw,hamimall	PHISHING	no
+brand	台灣大哥大	taiwanmobile,twmobile,myfone	PHISHING	no
+brand	遠傳	fetnet,fareastone,far-eastone	PHISHING	no
+brand	萊爾富	hilife,hi-life	PHISHING	no
+brand	嘉里大榮	kerrytj,kerrygo,kerry-tj	PHISHING	no
+domain	國泰	cathaybk.com.tw	公告	https://www.cathaybk.com.tw/cathaybk/Personal/about/news/announcement/announcement/2023/CUBEApp_FP/
+domain	國泰	cathaybk.tw	短網址（公告）	https://www.cathaybk.com.tw/cathaybk/Personal/about/news/announcement/announcement/2023/CUBEApp_FP/
+domain	國泰	cathay-cube.com.tw	官網連結	https://www.cathaybk.com.tw/cathaybk/Personal/about/news/announcement/announcement/2023/CUBEApp_FP/
+domain	國泰	cathayrobo.com	官網連結	https://www.cathaybk.com.tw/cathaybk/Personal/about/news/announcement/announcement/2023/CUBEApp_FP/
+domain	國泰	cathayconsult.com.tw	官網連結	https://www.cathaybk.com.tw/cathaybk/Personal/about/news/announcement/announcement/2023/CUBEApp_FP/
+domain	中國信託	ctbc.tw	短網址	https://www.ctbcbank.com/twrbo/zh_tw/index.html
+domain	中國信託	ctbcfoundation.org	官網連結	https://www.ctbcbank.com/twrbo/zh_tw/index.html
+domain	中國信託	ctbcantidrug.org	官網連結	https://www.ctbcbank.com/twrbo/zh_tw/index.html
+domain	中國信託	ctbcfinancialpark.com	官網連結	https://www.ctbcbank.com/twrbo/zh_tw/index.html
+domain	中國信託	ctbc-retirement.com	官網連結	https://www.ctbcbank.com/twrbo/zh_tw/index.html
+domain	玉山	esun.co	短網址	https://www.esunbank.com/
+domain	玉山	esunam.com	官網連結	https://www.esunbank.com/
+domain	玉山	esunconsulting.com.tw	官網連結	https://www.esunbank.com/
+domain	台新	tsbk.tw	短網址	https://www.taishinbank.com.tw/
+domain	台新	taishinart.org.tw	官網連結	https://www.taishinbank.com.tw/
+domain	台新	taishincharity.org.tw	官網連結	https://www.taishinbank.com.tw/
+domain	台新	taishinyouth.org.tw	官網連結	https://www.taishinbank.com.tw/
+domain	富邦	fubon.com	公告	https://www.fubon.com/banking/news/home/news_phishing.htm
+domain	富邦	taipeifubon.com.tw	公告	https://www.fubon.com/banking/news/home/news_phishing.htm
+domain	永豐	sinopac.com	公告	https://bank.sinopac.com/sinopacBT/webevents/anti-fraudbee/fraud-compass.html
+domain	永豐	mma.tw	短網址（公告）	https://bank.sinopac.com/sinopacBT/webevents/anti-fraudbee/fraud-compass.html
+domain	永豐	mmab2c.com	公告	https://bank.sinopac.com/sinopacBT/webevents/anti-fraudbee/fraud-compass.html
+domain	永豐	dawho.tw	公告	https://bank.sinopac.com/sinopacBT/webevents/anti-fraudbee/fraud-compass.html
+domain	永豐	dacard.tw	公告	https://bank.sinopac.com/sinopacBT/webevents/anti-fraudbee/fraud-compass.html
+domain	永豐	daboss.tw	公告	https://bank.sinopac.com/sinopacBT/webevents/anti-fraudbee/fraud-compass.html
+domain	兆豐	mega-payment.com	官網連結	https://www.megabank.com.tw/
+domain	兆豐	megabills.com.tw	官網連結	https://www.megabank.com.tw/
+domain	兆豐	megafunds.com.tw	官網連結	https://www.megabank.com.tw/
+domain	兆豐	megacharity.org.tw	官網連結	https://www.megabank.com.tw/
+domain	兆豐	megafoundation.org.tw	官網連結	https://www.megabank.com.tw/
+domain	兆豐	emega.com.tw	官網連結	https://www.megabank.com.tw/
+domain	元大	yuanta-consulting.com.tw	官網連結	https://www.yuanta.com.tw/
+domain	元大	yuantafinance.com.tw	官網連結	https://www.yuanta.com.tw/
+domain	元大	yuantasec.pse.is	短網址	https://www.yuanta.com.tw/
+domain	凱基	kgieworld.com.tw	官網連結	https://www.kgi.com.tw/
+domain	凱基	kgifund.com.tw	官網連結	https://www.kgi.com.tw/
+domain	凱基	kgis.tw	短網址	https://www.kgi.com.tw/
+domain	國泰	cathaybk.com	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	mybank.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathayholdings.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	globalmyb2b.com	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	kokobank.com	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	icathaybk.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathayfhccub.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	mymobibank.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	uwccb.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathaybk.org.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	myrewards-app.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cubeoi.com	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathayicontact.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathaybkdining.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathayrobo.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	myatm.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathay-cubedev.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	nh2020.com.tw	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	國泰	cathaybk.com.cn	憑證紀錄（憑證上的公司名稱是國泰世華銀行）	https://crt.sh/?O=Cathay%20United%20Bank%20Co.,%20Ltd.
+domain	中國信託	chinatrust.com.tw	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	ctbcbank.com.cn	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	yapee.tw	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	27608818.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	chinatrust.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	i-payment.com.tw	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	ctbcbusiness.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	ctbcprivatebank.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	pockii.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	ctbcmuseum.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	ctbcbank.com.tw	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	ctbcinsbrokers.com	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	chinatrust.com.cn	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	中國信託	chinatrust.com.hk	憑證紀錄（憑證上的公司名稱是 CTBC Bank Co., Ltd.）	https://crt.sh/?O=CTBC%20Bank%20Co.%2C%20Ltd.
+domain	玉山	esuntrade.com	憑證紀錄（憑證上的公司名稱是 E.SUN Commercial Bank, Ltd.）	https://crt.sh/?O=E.SUN%20Commercial%20Bank%2C%20Ltd.
+domain	玉山	testesunbank.com.tw	憑證紀錄（憑證上的公司名稱是 E.SUN Commercial Bank, Ltd.）	https://crt.sh/?O=E.SUN%20Commercial%20Bank%2C%20Ltd.
+domain	玉山	esunfhc.com.tw	憑證紀錄（憑證上的公司名稱是 E.SUN Commercial Bank, Ltd.）	https://crt.sh/?O=E.SUN%20Commercial%20Bank%2C%20Ltd.
+domain	玉山	efingo.bank	憑證紀錄（憑證上的公司名稱是 E.SUN Commercial Bank, Ltd.）	https://crt.sh/?O=E.SUN%20Commercial%20Bank%2C%20Ltd.
+domain	玉山	esuncard.com.tw	憑證紀錄（憑證上的公司名稱是 E.SUN Commercial Bank, Ltd.）	https://crt.sh/?O=E.SUN%20Commercial%20Bank%2C%20Ltd.
+domain	玉山	esunins.com.tw	憑證紀錄（憑證上的公司名稱是 E.SUN Commercial Bank, Ltd.）	https://crt.sh/?O=E.SUN%20Commercial%20Bank%2C%20Ltd.
+domain	台新	taishin.com	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	台新	taishinholdings.com.tw	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	台新	tsinsurance.com.tw	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	台新	taishinlab.com.tw	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	台新	thib.com.tw	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	台新	tsholdings.com.tw	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	台新	b2bank.com.tw	憑證紀錄（憑證上的公司名稱是 Taishin International Bank Co., Ltd.）	https://crt.sh/?O=Taishin%20International%20Bank%20Co.%2C%20Ltd.
+domain	富邦	fbbank.tw	憑證紀錄（憑證上的公司名稱是 Taipei Fubon Commercial Bank Co., Ltd.）	https://crt.sh/?O=Taipei%20Fubon%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	富邦	tpefubon.com	憑證紀錄（憑證上的公司名稱是 Taipei Fubon Commercial Bank Co., Ltd.）	https://crt.sh/?O=Taipei%20Fubon%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	永豐	banksinopac.com.tw	憑證紀錄（憑證上的公司名稱是 Bank SinoPac Company Limited）	https://crt.sh/?O=Bank%20SinoPac%20Company%20Limited
+domain	永豐	sinopac.com.hk	憑證紀錄（憑證上的公司名稱是 Bank SinoPac Company Limited）	https://crt.sh/?O=Bank%20SinoPac%20Company%20Limited
+domain	永豐	sinopac.com.tw	憑證紀錄（憑證上的公司名稱是 Bank SinoPac Company Limited）	https://crt.sh/?O=Bank%20SinoPac%20Company%20Limited
+domain	兆豐	megaicbc.com	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	global-ebanking.com.cn	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	megabank-edoc.com	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	megabank-t.com.tw	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	global-ebanking.com	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	megaezgo.com	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	megaepay.com	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	兆豐	megaicbcny.com	憑證紀錄（憑證上的公司名稱是 Mega International Commercial Bank Co., Ltd.）	https://crt.sh/?O=Mega%20International%20Commercial%20Bank%20Co.%2C%20Ltd.
+domain	元大	yuantakorea.com	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	元大	myasset.com	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	元大	yuantaetfs.com	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	元大	yuanta-etfadvisor.com	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	元大	polaris.com.tw	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	元大	warrantwin.com.tw	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	元大	finairport.com	憑證紀錄（憑證上的公司名稱是 Yuanta Securities Co., Ltd.）	https://crt.sh/?O=Yuanta%20Securities%20Co.%2C%20Ltd.
+domain	凱基	kgisia.com.tw	憑證紀錄（憑證上的公司名稱是 KGI Securities Co. Ltd.）	https://crt.sh/?O=KGI%20Securities%20Co.%20Ltd.
+domain	凱基	kgis.com.tw	憑證紀錄（憑證上的公司名稱是 KGI Securities Co. Ltd.）	https://crt.sh/?O=KGI%20Securities%20Co.%20Ltd.
+domain	凱基	kgifutures.com.tw	憑證紀錄（憑證上的公司名稱是 KGI Securities Co. Ltd.）	https://crt.sh/?O=KGI%20Securities%20Co.%20Ltd.
+domain	中華郵政	postmall.com.tw	憑證紀錄（憑證上的公司名稱是 Chunghwa Post Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Post%20Co.%2C%20Ltd.
+domain	中華郵政	postshop.com.tw	憑證紀錄（憑證上的公司名稱是 Chunghwa Post Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Post%20Co.%2C%20Ltd.
+domain	中華電信	cht.com.tw	公告	https://www.cht.com.tw/home/consumer/customer-service/announce/antitelefraud
+domain	中華電信	hinet.net	公告	https://www.cht.com.tw/home/consumer/customer-service/announce/antitelefraud
+domain	中華電信	hamimall.com.tw	公告	https://www.cht.com.tw/home/consumer/customer-service/announce/antitelefraud
+domain	中華電信	cht.tw	短網址（公告）	https://www.cht.com.tw/home/consumer/customer-service/announce/antitelefraud
+domain	中華電信	emome.net	憑證紀錄（憑證上的公司名稱是 Chunghwa Telecom Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Telecom%20Co.%2C%20Ltd.
+domain	中華電信	hamicloud.net	憑證紀錄（憑證上的公司名稱是 Chunghwa Telecom Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Telecom%20Co.%2C%20Ltd.
+domain	中華電信	xuite.net	憑證紀錄（憑證上的公司名稱是 Chunghwa Telecom Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Telecom%20Co.%2C%20Ltd.
+domain	中華電信	chtcloud.net	憑證紀錄（憑證上的公司名稱是 Chunghwa Telecom Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Telecom%20Co.%2C%20Ltd.
+domain	中華電信	chtjp.net	憑證紀錄（憑證上的公司名稱是 Chunghwa Telecom Co., Ltd.）	https://crt.sh/?O=Chunghwa%20Telecom%20Co.%2C%20Ltd.
+domain	台灣大哥大	taiwanmobile.com	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	taiwanmobile.net	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	taiwanmobile.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	myfone.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	myvideo.net.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	mymusic.net.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	catch.net.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	twmsolution.com	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	tfn.net.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	mplusapp.com	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	wali.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	oppay.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	台灣大哥大	twmp.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Mobile Co., Ltd.）	https://crt.sh/?O=Taiwan%20Mobile%20Co.%2C%20Ltd.
+domain	遠傳	fetnet.net	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	遠傳	fareastone.com.tw	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	遠傳	friday.tw	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	遠傳	seed.net.tw	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	遠傳	aptg.com.tw	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	遠傳	fetnet.tw	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	遠傳	istyle.com.tw	憑證紀錄（憑證上的公司名稱是 Far EasTone Telecommunications Co., Ltd.）	https://crt.sh/?O=Far%20EasTone%20Telecommunications%20Co.%2C%20Ltd.
+domain	7-ELEVEN	7-11.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	pcsc.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	openpoint.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	unipcsc.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	ibon.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	7net.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	icash.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	pcsc.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	opennow.com.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	iopenmall.tw	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	7-ELEVEN	uniopen.com	憑證紀錄（憑證上的公司名稱是 President Chain Store Corporation）	https://crt.sh/?O=President%20Chain%20Store%20Corporation
+domain	全家	family.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan FamilyMart Co., Ltd.）	https://crt.sh/?O=Taiwan%20FamilyMart%20Co.%2C%20Ltd.
+domain	全家	famiport.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan FamilyMart Co., Ltd.）	https://crt.sh/?O=Taiwan%20FamilyMart%20Co.%2C%20Ltd.
+domain	全家	famifun.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan FamilyMart Co., Ltd.）	https://crt.sh/?O=Taiwan%20FamilyMart%20Co.%2C%20Ltd.
+domain	全家	tfm.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan FamilyMart Co., Ltd.）	https://crt.sh/?O=Taiwan%20FamilyMart%20Co.%2C%20Ltd.
+domain	萊爾富	hilife.com.tw	憑證紀錄（憑證上的公司名稱是 Hi-Life International Co., Ltd.）	https://crt.sh/?O=Hi-Life%20International%20Co.%2C%20Ltd.
+domain	黑貓宅急便	t-cat.com.tw	憑證紀錄（憑證上的公司名稱是 President Transnet Corp.）	https://crt.sh/?O=President%20Transnet%20Corp.
+domain	黑貓宅急便	takkyubin.com.tw	憑證紀錄（憑證上的公司名稱是 President Transnet Corp.）	https://crt.sh/?O=President%20Transnet%20Corp.
+domain	黑貓宅急便	ezcat.com.tw	憑證紀錄（憑證上的公司名稱是 President Transnet Corp.）	https://crt.sh/?O=President%20Transnet%20Corp.
+domain	黑貓宅急便	tcat-invoice.com.tw	憑證紀錄（憑證上的公司名稱是 President Transnet Corp.）	https://crt.sh/?O=President%20Transnet%20Corp.
+domain	新竹物流	hct.com.tw	憑證紀錄（憑證上的公司名稱是 Hsinchu Transport Co., Ltd.）	https://crt.sh/?O=Hsinchu%20Transport%20Co.%2C%20Ltd.
+domain	嘉里大榮	kerrygo.com.tw	憑證紀錄（憑證上的公司名稱是 Kerry TJ Logistics Company Limited）	https://crt.sh/?O=Kerry%20TJ%20Logistics%20Company%20Limited
+domain	台灣電力公司	taipower.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Power Company）	https://crt.sh/?O=Taiwan%20Power%20Company
+domain	台灣電力公司	taipowercloud.com.tw	憑證紀錄（憑證上的公司名稱是 Taiwan Power Company）	https://crt.sh/?O=Taiwan%20Power%20Company
+domain	台灣電力公司	tpcapp.com	憑證紀錄（憑證上的公司名稱是 Taiwan Power Company）	https://crt.sh/?O=Taiwan%20Power%20Company
