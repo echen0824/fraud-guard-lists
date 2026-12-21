@@ -19,8 +19,14 @@
 App 裡「防護清單」頁有哪些清單、各自的下載網址與說明，以及其他線上服務的網址，都由這份檔案決定。新增清單、換網址或換 API 只要改這裡，不必出新版 App。使用者改過的網址和勾選不會被蓋掉。
 
 - `list`：id、種類（DOMAINS／LINE_IDS）、預設開關（on／off）、下載網址（只接受 https，空白代表請使用者自己貼）、中英文名稱、中英文說明、中英文授權。
-- `endpoint`：factcheck（Cofacts API）、official_list（官方網域白名單）、rule_pack（規則更新）的網址。
+- `endpoint`：factcheck（Cofacts API）、official_list（官方網域白名單）、rule_pack（規則更新）、report_web（線上通報頁）、rumor_report（假訊息送查證）、gov_rumors（政府闢謠資料）的網址。
 - `param`：cofacts_app_id，向 Cofacts 申請到的 app-id。沒填之前 App 不會自動呼叫 Cofacts API。
+
+## gov_rumors.tsv：政府闢謠資料
+
+食藥署「食藥闢謠專區」、衛福部「真相說明」（只留澄清類）、健保署「健保闢謠資料」、警政署「165 詐騙闢謠專區」整理成一份，政府資料開放授權條款第 1 版。App 下載後驗章，只在手機上比對：訊息裡有政府澄清過的說法時標黃框「建議查證」，不判定為假訊息。
+
+由 `.github/workflows/gov_rumors.yml` 每週一自動執行 `scripts/build_gov_rumors.py` 重新整理，內容有變才提交並簽章；某個來源抓不到時沿用上次的資料。也可以在 Actions 頁手動執行。
 
 ## PRIVACY.md：隱私權政策
 
@@ -28,7 +34,7 @@ App 內「隱私與關於」連到這份文件，也是 Google Play Console 要�
 
 ## TERMS.md：使用條款與免責聲明
 
-App 內「隱私與關於」的免責聲明連到這份文件，設定精靈第一頁也會提到。
+App 內「隱私與關於」的免責聲明連到這份文件。設定精靈第一頁會顯示重點摘要和全文連結，使用者要勾選「我已閱讀並同意」才能繼續；App 記錄同意的時間和版本。條款或隱私權政策有實質變更時，App 的 `TERMS_VERSION` 要加一，使用者下次開 App 會被要求重新同意。
 
 ## 簽章
 
