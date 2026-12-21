@@ -1,0 +1,39 @@
+# 自動簽章：tsv 有改動且簽章不符時，用儲存庫祕密 SIGNING_KEY（私鑰 PEM 全文）重新簽署並提交 .sig。
+# 設定一次：Settings → Secrets and variables → Actions → New repository secret，名稱 SIGNING_KEY。
+# 沒有設定祕密時這個流程什麼都不做，可以照舊在自己電腦上用 sign_official_list.sh 簽章。
+name: sign lists
+on:
+  push:
+    branches: [main]
+    paths: ['*.tsv']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sign changed lists
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then echo "沒有設定 SIGNING_KEY，略過"; exit 0; fi
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
+          openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout > "$RUNNER_TEMP/pub.pem"
+          changed=0
+          for f in *.tsv; do
+            if [ -f "$f.sig" ] && base64 -d "$f.sig" > "$RUNNER_TEMP/sig.der" 2>/dev/null && \
+               openssl dgst -sha256 -verify "$RUNNER_TEMP/pub.pem" -signature "$RUNNER_TEMP/sig.der" "$f" >/dev/null 2>&1; then
+              continue
+            fi
+            openssl dgst -sha256 -sign "$RUNNER_TEMP/key.pem" "$f" | base64 -w0 > "$f.sig"
+            echo "已簽署 $f"; changed=1
+          done
+          rm -f "$RUNNER_TEMP/key.pem"
+          if [ "$changed" = 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add *.sig && git commit -m "自動簽章" && git push
+          fi
