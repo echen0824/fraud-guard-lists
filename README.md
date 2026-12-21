@@ -48,3 +48,11 @@ App 內「隱私與關於」的免責聲明連到這份文件。設定精靈第�
 ## 回報錯誤
 
 如果你是清單上業者的人員，或發現網域有誤，請開 Issue 並附上官方公告的網址。
+
+## classifier.bin：AI 文字分類器模型
+
+App（0.9.40 起）在規則判斷的灰色地帶用來複判的文字分類器（字元 1–3 gram 特徵雜湊＋邏輯迴歸，int8 量化，約 128 KB）。格式 `FGC2`，檔頭含版本號（訓練日期）。
+
+- App 每天檢查一次，必須有正確的 `classifier.bin.sig` 簽章、格式正確、版本比手機上的新，並通過內建的明顯案例自我檢查才採用；失敗時繼續用 App 內建版。
+- 訓練程式與資料在 App 原始碼的 `training/`（`train.py` 會輸出新的 `classifier.bin`）。訓練資料含 Cofacts 開放資料：This data by Cofacts message reporting chatbot and crowd-sourced fact-checking community is licensed under CC BY-SA 4.0.
+- 換模型：用 `MODEL_VERSION=yyyymmdd python train.py` 重新訓練，把產生的 `classifier.bin` 放到這裡；有設定 `SIGNING_KEY` 時會自動簽章，否則用 `sh sign_official_list.sh 私鑰.pem classifier.bin`。
