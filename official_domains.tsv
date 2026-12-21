@@ -1,7 +1,7 @@
-# 官方網域白名單（防詐守門員）。格式見 core/src/main/kotlin/tw/antifraud/core/OfficialList.kt
+# 官方網域白名單（FishyGuard 防詐守門魚）。格式見 core/src/main/kotlin/tw/antifraud/core/OfficialList.kt
 # 查證方式：公告＝官網公告或防詐頁明列；官網連結＝官網首頁或公告頁實際連到；短網址＝官網使用的自有短網址；
 # 憑證紀錄＝crt.sh 公開憑證紀錄中，憑證上的公司名稱（O）是該業者
-version	20261220
+version	20261221
 brand	中華電信	chunghwatelecom,chunghwa-tel,hinet,emome,cht-tw,chttw,hamimall	PHISHING	no
 brand	台灣大哥大	taiwanmobile,twmobile,myfone	PHISHING	no
 brand	遠傳	fetnet,fareastone,far-eastone	PHISHING	no

@@ -1,6 +1,6 @@
 # fraud-guard-lists
 
-防詐守門魚 App 使用的公開清單。App 每天從這裡抓最新版，驗證數位簽章後才採用；抓不到或驗證失敗時使用 App 內建的清單。
+FishyGuard 防詐守門魚 App 使用的公開清單。App 每天從這裡抓最新版，驗證數位簽章後才採用；抓不到或驗證失敗時使用 App 內建的清單。
 
 ## official_domains.tsv：官方網域白名單
 
