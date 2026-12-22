@@ -4,6 +4,9 @@
 #   version 整數（App 內建模型是 1，要比目前的大才會下載）
 #   model  https 網址  SHA-256（小寫）  位元組數        ← 建議放在 lm/fraud_lm-<版本>.tflite
 #   vocab  https 網址  SHA-256  位元組數                ← 詞表有變才需要；沒寫就用 App 內建詞表
+#   patch  舊模型 SHA-256  https 網址  差異檔 SHA-256  位元組數  ← bsdiff（BSDIFF40）差異檔，0.9.50-lm8 起；可以有多行（從不同舊版升級）
+#          App 目前的模型 SHA-256 符合時只下載差異檔（實測 26.3 MB → 5.5 MB），套用後核對 model 那行的 SHA-256，不符就改下載完整檔
+#          產生方式：python3 -c "import bsdiff4; bsdiff4.file_diff('舊.tflite', '新.tflite', 'fraud_lm-1to2.bsdiff')"
 #   check  測試句  最低機率  最高機率                    ← 沒寫就用 App 內建的 6 句（3 句詐騙 ≥0.6、3 句日常 ≤0.4）
 # 目前沒有比 App 內建更新的模型，所以只有 version。
 version	1
