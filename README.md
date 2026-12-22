@@ -19,7 +19,7 @@ FishyGuard 防詐守門魚 App 使用的公開清單。App 每天從這裡抓最
 App 裡「防護清單」頁有哪些清單、各自的下載網址與說明，以及其他線上服務的網址，都由這份檔案決定。新增清單、換網址或換 API 只要改這裡，不必出新版 App。使用者改過的網址和勾選不會被蓋掉。
 
 - `list`：id、種類（DOMAINS／LINE_IDS）、預設開關（on／off）、下載網址（只接受 https，空白代表請使用者自己貼）、中英文名稱、中英文說明、中英文授權。
-- `endpoint`：factcheck（Cofacts API）、official_list（官方網域白名單）、rule_pack（規則更新）、report_web（線上通報頁）、rumor_report（假訊息送查證）、gov_rumors（政府闢謠資料）的網址。
+- `endpoint`：factcheck（Cofacts API）、official_list（官方網域白名單）、rule_pack（規則更新）、report_web（線上通報頁）、rumor_report（假訊息送查證）、gov_rumors（政府闢謠資料）、classifier（AI 文字分類器）、language_model（語言模型說明檔，測試版用）的網址。
 - `param`：cofacts_app_id，向 Cofacts 申請到的 app-id。沒填之前 App 不會自動呼叫 Cofacts API。
 
 ## gov_rumors.tsv：政府闢謠資料

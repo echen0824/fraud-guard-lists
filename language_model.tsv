@@ -1,0 +1,9 @@
+# FishyGuard 防詐守門魚 語言模型更新說明檔（測試版 0.9.47-lm5 起使用，必須有正確的 .sig 簽章才會採用）
+# App 只在 Wi‑Fi 下載；模型與詞表核對 SHA-256 和大小，再跑 check 測試句，全部通過才換上，否則繼續用目前的模型。
+# 欄位以 Tab 分隔：
+#   version 整數（App 內建模型是 1，要比目前的大才會下載）
+#   model  https 網址  SHA-256（小寫）  位元組數        ← 建議放在 lm/fraud_lm-<版本>.tflite
+#   vocab  https 網址  SHA-256  位元組數                ← 詞表有變才需要；沒寫就用 App 內建詞表
+#   check  測試句  最低機率  最高機率                    ← 沒寫就用 App 內建的 6 句（3 句詐騙 ≥0.6、3 句日常 ≤0.4）
+# 目前沒有比 App 內建更新的模型，所以只有 version。
+version	1
