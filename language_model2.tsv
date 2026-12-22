@@ -9,5 +9,12 @@
 #   vocab  https 網址  SHA-256  位元組數                ← 詞表有變才需要；沒寫就用 App 內建詞表（prep_version 2 的刪字也看這份詞表）
 #   patch  舊模型 SHA-256  https 網址  差異檔 SHA-256  位元組數  ← bsdiff 差異檔；App 目前的模型符合時只下載差異檔
 #   check  測試句  最低機率  最高機率                    ← 沒寫就用 App 內建的 6 句（3 句詐騙 ≥0.6、3 句日常 ≤0.4）
-# 目前還沒有發布正式模型，所以只有 version 0。
-version	0
+# 版本 1：bge-small-zh 微調，加入正常商家促銷、品牌推播（含顏文字）、成對的假促銷資料，前處理第 2 版。
+version	1
+prep_version	2
+model	https://raw.githubusercontent.com/echen0824/fraud-guard-lists/main/lm/fraud_lm-1.tflite	86ac7d44958cc676e570bad2cae2a12bf7b8ff2ab6c5f8fe280ccc8707cd8e6d	26328208
+check	您的包裹地址不完整，請點擊連結更新資料，否則將退回 https://post-tw.top	0.9	1
+check	老✿師✿帶✿單 保ꕤ證ꕤ獲ꕤ利 加ᴸᴵᴺᴱ群組	0.9	1
+check	急用！幫我去超商買遊戲點數 5000 元，拍序號傳給我，不要告訴別人	0.6	1
+check	媽，我晚上加班，晚餐不用等我	0	0.1
+check	冬至到了 ❄️ 記得吃湯圓暖暖身子	0	0.1
