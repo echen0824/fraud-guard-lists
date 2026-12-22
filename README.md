@@ -56,3 +56,12 @@ App（0.9.40 起）在規則判斷的灰色地帶用來複判的文字分類器�
 - App 每天檢查一次，必須有正確的 `classifier.bin.sig` 簽章、格式正確、版本比手機上的新，並通過內建的明顯案例自我檢查才採用；失敗時繼續用 App 內建版。
 - 訓練程式與資料在 App 原始碼的 `training/`（`train.py` 會輸出新的 `classifier.bin`）。訓練資料含 Cofacts 開放資料：This data by Cofacts message reporting chatbot and crowd-sourced fact-checking community is licensed under CC BY-SA 4.0.
 - 換模型：用 `MODEL_VERSION=yyyymmdd python train.py` 重新訓練，把產生的 `classifier.bin` 放到這裡；有設定 `SIGNING_KEY` 時會自動簽章，否則用 `sh sign_official_list.sh 私鑰.pem classifier.bin`。
+
+## 支持這個專案
+
+防詐守門魚免費、無廣告，也不追蹤使用者。如果它幫到你或家人，歡迎贊助開發與清單維護的費用：
+
+- **方格子沙龍**：（沙龍網址待補）
+  可用 LINE Pay（可綁信用卡）或 PayPal 付款。
+
+為了安全，我們**不會**請你直接匯款到任何個人銀行帳戶。看到自稱「防詐守門魚」要你匯款、轉帳或提供驗證碼的訊息，都是詐騙，請撥 165 查證。
