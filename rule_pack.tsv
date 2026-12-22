@@ -1,6 +1,14 @@
 # FishyGuard 防詐守門魚 線上詐騙話術規則包（App 每天下載，必須有正確的 .sig 簽章才會採用）
-# 只能「加強」防護：新增規則、諧音對照、假機關名稱；不能加信任網域，也不能停用內建規則。
-# 欄位以 Tab 分隔：rule 類別 分數(0-80) 正規表示式 理由；alias 變形字 原字；agency 假機關名稱
+# 不用出新版 App 就能調整判斷。可以：新增規則、組合規則、諧音對照、假機關名稱；調整判斷門檻和加分（App 會夾在安全範圍內）；
+# 停用或降分最多 10 條 App 內建規則（修誤判用，只能降不能加）。不能加信任網域，也不能改黑名單和官方網址清單。
+# 欄位以 Tab 分隔：
+#   rule 類別 分數(0-80) 正規表示式 理由 [標籤] [旗標]      旗標：strong＝語言模型拿不掉；note＝只提醒不加分
+#   combo 條件+條件 分數 類別 理由 [旗標]                  條件：規則標籤（URGENCY、MONEY…）、類別名稱，或
+#       URL、PHONE、ODD_PHONE、LINE_ID、CONTACT、OFFICIAL_CLAIM、CALL_CUE、CALL_ASK、OFFICIAL_CALL、SMS；! 開頭表示「沒有」；
+#       理由裡可用 {phone}、{odd} 帶入號碼
+#   param 名稱 值        例：param lm_threshold 0.92、param category_cap 50（名稱見 App 原始碼 Tuning.kt）
+#   rule_disable 內建規則的正規表示式原文 ／ rule_points 正規表示式原文 新分數 ／ combo_disable 內建組合規則的理由原文
+#   alias 變形字 原字；agency 假機關名稱
 # 修改後請把 version 調大，推上 GitHub 後會自動簽章。
 version	3
 rule	PHISHING	25	(包裹|貨件|快遞).{0,6}(地址不全|地址不完整|無法投遞|投遞失敗).{0,12}(更新|補填|確認|點擊)	說包裹地址不完整、無法投遞，要你點連結補填資料，是假物流簡訊常見手法
