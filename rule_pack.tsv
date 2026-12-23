@@ -9,8 +9,9 @@
 #   param 名稱 值        例：param lm_threshold 0.92、param category_cap 50（名稱見 App 原始碼 Tuning.kt）
 #   rule_disable 內建規則的正規表示式原文 ／ rule_points 正規表示式原文 新分數 ／ combo_disable 內建組合規則的理由原文
 #   alias 變形字 原字；agency 假機關名稱
+#   strip 正規表示式      比對到的固定文字（法定警語、費率說明）先拿掉再判斷，最多 10 條（0.9.64 起的 App 才看得懂，舊版會略過這行）
 # 修改後請把 version 調大，推上 GitHub 後會自動簽章。
-version	4
+version	5
 rule	PHISHING	25	(包裹|貨件|快遞).{0,6}(地址不全|地址不完整|無法投遞|投遞失敗).{0,12}(更新|補填|確認|點擊)	說包裹地址不完整、無法投遞，要你點連結補填資料，是假物流簡訊常見手法
 rule	INVESTMENT	20	(穩賺不賠|保本保息|零風險).{0,10}(投資|理財|入金|獲利)	標榜穩賺不賠、零風險的投資，幾乎都是詐騙
 rule	GOV_IMPERSONATION	25	(監理站|監理所|公路局).{0,10}(罰單|罰鍰|欠費).{0,12}(繳納|繳費|點擊|連結)	冒用監理單位傳罰單繳費連結，監理單位不會用簡訊連結收罰款
@@ -20,3 +21,6 @@ rule	NONE	0	(買|購買|代買|代購|儲值|墊).{0,14}(點數|點卡|禮品卡
 combo	GIFT_CODE	45	GIFT_CARD	要你買點數或禮品卡，再把序號、卡號或照片傳過去。正規客服、警察、親友都不會這樣要求	strong
 rule_points	(買|購買|儲值|代買|幫我買|幫忙買|去買).{0,8}(遊戲)?點數|遊戲點數|點數卡|MyCard|GASH|(Google ?Play|iTunes|App ?Store|Steam).{0,4}(禮物卡|禮品卡|點數|序號)|禮品卡|(點數|序號).{0,10}(驗證|拍照|傳給我|給我)|(超商|ibon|FamiPort|萊爾富|OK).{0,6}(繳費)?(代碼|條碼).{0,10}(繳|付|給你|傳給你)|代碼繳費	25
 rule_points	\bgift ?cards?\b|(google play|itunes|apple|steam|amazon|ebay|target|walmart|razer) (gift )?cards?|scratch (off )?the (back|code)|photos? of the (card|codes?)	25
+# 2026-12-23 信用卡廣告依法必附「謹慎理財 信用至上」，後面接客服專線、循環利率、預借現金手續費。
+# 這段固定文字會被當成「自稱銀行附電話」「手續費＝要匯款」而誤判（永豐刷卡旅遊優惠被標極高風險），判斷前先拿掉；前面的廣告本文照常判斷
+strip	謹慎理財\s*信用至上[\s\S]*
