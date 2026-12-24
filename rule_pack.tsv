@@ -11,7 +11,7 @@
 #   alias 變形字 原字；agency 假機關名稱
 #   strip 正規表示式      比對到的固定文字（法定警語、費率說明）先拿掉再判斷，最多 10 條（0.9.64 起的 App 才看得懂，舊版會略過這行）
 # 修改後請把 version 調大，推上 GitHub 後會自動簽章。
-version	10
+version	11
 rule	PHISHING	25	(包裹|貨件|快遞).{0,6}(地址不全|地址不完整|無法投遞|投遞失敗).{0,12}(更新|補填|確認|點擊)	說包裹地址不完整、無法投遞，要你點連結補填資料，是假物流簡訊常見手法
 rule	INVESTMENT	20	(穩賺不賠|保本保息|零風險).{0,10}(投資|理財|入金|獲利)	標榜穩賺不賠、零風險的投資，幾乎都是詐騙
 rule	GOV_IMPERSONATION	25	(監理站|監理所|公路局).{0,10}(罰單|罰鍰|欠費).{0,12}(繳納|繳費|點擊|連結)	冒用監理單位傳罰單繳費連結，監理單位不會用簡訊連結收罰款
@@ -51,3 +51,14 @@ combo	OFFICIAL_CALL+!BANK+!ODD_PHONE+!CALL_ASK+!AWARE	0	NONE	訊息自稱銀行�
 param	lm_min_rule_score	15
 param	lm_alone_threshold	0.998
 param	lm_blocks_downgrade	false
+
+# 「點下方、兌換點數、領獎」單獨出現不算具體危險（會員點數兌換、圖文選單都會這樣寫）；
+# 另外有網址、LINE ID、要匯款、要個資或驗證碼時才加分
+rule_disable	點(擊|選)?.{0,4}(連結|以下|網址|下方)|請(登入|登錄).{0,8}(網址|連結)|(領取|兌換).{0,6}(獎|點數|禮)
+rule_disable	\bclick (the |this |on the |on this )?(link|here|below|button)|\btap (the |this )?link|log ?in (here|via|at|through)|claim (your )?(prize|reward|gift|refund|bonus)
+rule	NONE	0	點(擊|選)?.{0,4}(連結|以下|網址|下方)|請(登入|登錄).{0,8}(網址|連結)|(領取|兌換).{0,6}(獎|點數|禮)|\bclick (the |this |on the |on this )?(link|here|below|button)|\btap (the |this )?link|log ?in (here|via|at|through)|claim (your )?(prize|reward|gift|refund|bonus)	（標記：要你點連結、領獎或兌換，供下面的組合規則使用，不加分）	CLICK
+combo	CLICK+URL	15	PHISHING	要求點連結或領獎
+combo	CLICK+LINE_ID	15	PHISHING	要求點連結或領獎
+combo	CLICK+MONEY_REQUEST	15	PHISHING	要求點連結或領獎
+combo	CLICK+CREDENTIALS	15	PHISHING	要求點連結或領獎
+combo	CLICK+OTP_THEFT	15	PHISHING	要求點連結或領獎
