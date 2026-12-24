@@ -1,4 +1,4 @@
-# 每週整理一次政府闢謠開放資料成 gov_rumors.tsv，內容有變才提交，並用 SIGNING_KEY 簽章。
+# 每週整理一次政府闢謠開放資料成 gov_rumors.tsv。內容有變時，等維護者在 signing 環境核准後才簽章並提交。
 # （用 GITHUB_TOKEN 推上去的提交不會觸發 sign.yml，所以簽章在這裡一起做。）
 name: gov rumors
 on:
@@ -6,25 +6,61 @@ on:
     - cron: '17 19 * * 0'   # 每週一 03:17（台灣時間）
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: gov-rumors
+  cancel-in-progress: true   # 上週的還沒核准時，用這週的取代
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      sha256: ${{ steps.diff.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: build gov_rumors.tsv
         run: python3 -I scripts/build_gov_rumors.py gov_rumors.tsv
-      - name: sign and commit
+      - name: show changes to approve
+        id: diff
+        run: |
+          if git diff --quiet -- gov_rumors.tsv; then echo "沒有變更" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          sha=$(sha256sum gov_rumors.tsv | cut -d' ' -f1)
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "## 等待核准簽章：gov_rumors.tsv"
+            echo "SHA-256：$sha"; echo
+            git diff -- gov_rumors.tsv | head -c 60000 | sed 's/^/    /'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.diff.outputs.sha256 != ''
+        with:
+          name: gov-rumors
+          path: gov_rumors.tsv
+  sign:
+    needs: build
+    if: needs.build.outputs.sha256 != ''
+    runs-on: ubuntu-latest
+    environment: signing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gov-rumors
+      - name: sign approved file
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SHA256: ${{ needs.build.outputs.sha256 }}
         run: |
-          if git diff --quiet -- gov_rumors.tsv; then echo "沒有變更"; exit 0; fi
-          if [ -z "$SIGNING_KEY" ]; then echo "沒有設定 SIGNING_KEY，無法簽章"; exit 1; fi
-          umask 077
-          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
-          openssl dgst -sha256 -sign "$RUNNER_TEMP/key.pem" gov_rumors.tsv | base64 -w0 > gov_rumors.tsv.sig
-          rm -f "$RUNNER_TEMP/key.pem"
+          echo "$SHA256  gov_rumors.tsv" | sha256sum -c -
+          sh scripts/sign_approved.sh gov_rumors.tsv
+      - name: commit
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gov_rumors.tsv gov_rumors.tsv.sig
-          git commit -m "更新政府闢謠資料" && git push
+          git commit -m "更新政府闢謠資料"
+          git pull --rebase origin main
+          git push origin HEAD:main
