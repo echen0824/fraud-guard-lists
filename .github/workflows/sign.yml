@@ -1,40 +1,70 @@
-# 自動簽章：tsv 或模型檔（.bin）有改動且簽章不符時，用儲存庫祕密 SIGNING_KEY（私鑰 PEM 全文）重新簽署並提交 .sig。
-# 設定一次：Settings → Secrets and variables → Actions → New repository secret，名稱 SIGNING_KEY。
-# 沒有設定祕密時這個流程什麼都不做，可以照舊在自己電腦上用 sign_official_list.sh 簽章。
+# 核准後簽章：tsv 或模型檔（.bin）有改動時，先用公鑰找出需要簽章的檔案並列出改了什麼，
+# 等維護者在 signing 環境按「Approve and deploy」之後，才拿得到私鑰、簽章並提交 .sig。
+# 設定方式見 README「簽章」。私鑰只能放在 signing 環境的祕密，不要放在儲存庫祕密。
+# 手動執行（Run workflow）並勾選 test_key：只檢查核准流程和私鑰，不改任何檔案。
 name: sign lists
 on:
   push:
     branches: [main]
     paths: ['*.tsv', '*.bin']
   workflow_dispatch:
+    inputs:
+      test_key:
+        description: 只測試核准流程和私鑰，不簽章
+        type: boolean
+        default: false
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: sign-lists
+  cancel-in-progress: true   # 又有新的改動時，舊的待核准項目取消，只需要核准最新的一次
 jobs:
-  sign:
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.find.outputs.files }}
     steps:
       - uses: actions/checkout@v4
-      - name: sign changed lists
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: list changes to approve
+        id: find
+        run: |
+          list=$(sh scripts/unsigned_files.sh)
+          files=$(printf '%s' "$list" | tr '\n' ' ')
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          {
+            if [ -z "$files" ]; then echo "所有檔案的簽章都正確，不需要簽章。"; else
+              echo "## 等待核准簽章：$files"
+              echo "核准後，所有使用者的 App 都會採用下面的內容。不是你預期的改動就按 Reject。"
+            fi
+            for f in $files; do
+              base=$(git log -1 --format=%H -- "$f.sig")
+              echo; echo "### $f"; echo "SHA-256：$(sha256sum "$f" | cut -d' ' -f1)"; echo
+              git diff "${base:-$(git hash-object -t tree /dev/null)}" HEAD -- "$f" | head -c 60000 | sed 's/^/    /'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+  sign:
+    needs: check
+    if: needs.check.outputs.files != '' || inputs.test_key
+    runs-on: ubuntu-latest
+    environment: signing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4   # 和 check 同一個提交，簽的就是核准時看到的內容
+      - name: sign approved files
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          FILES: ${{ inputs.test_key && ' ' || needs.check.outputs.files }}
+        run: sh scripts/sign_approved.sh $FILES
+      - name: commit signatures
+        if: ${{ !inputs.test_key }}
         run: |
-          if [ -z "$SIGNING_KEY" ]; then echo "沒有設定 SIGNING_KEY，略過"; exit 0; fi
-          umask 077
-          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
-          openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout > "$RUNNER_TEMP/pub.pem"
-          changed=0
-          for f in *.tsv *.bin; do
-            [ -f "$f" ] || continue
-            if [ -f "$f.sig" ] && base64 -d "$f.sig" > "$RUNNER_TEMP/sig.der" 2>/dev/null && \
-               openssl dgst -sha256 -verify "$RUNNER_TEMP/pub.pem" -signature "$RUNNER_TEMP/sig.der" "$f" >/dev/null 2>&1; then
-              continue
-            fi
-            openssl dgst -sha256 -sign "$RUNNER_TEMP/key.pem" "$f" | base64 -w0 > "$f.sig"
-            echo "已簽署 $f"; changed=1
-          done
-          rm -f "$RUNNER_TEMP/key.pem"
-          if [ "$changed" = 1 ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add *.sig && git commit -m "自動簽章" && git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.sig
+          git commit -m "核准後簽章"
+          git pull --rebase origin main
+          git push origin HEAD:main

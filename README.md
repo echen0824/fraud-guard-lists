@@ -26,7 +26,7 @@ App 裡「防護清單」頁有哪些清單、各自的下載網址與說明，�
 
 食藥署「食藥闢謠專區」、衛福部「真相說明」（只留澄清類）、健保署「健保闢謠資料」、警政署「165 詐騙闢謠專區」整理成一份，政府資料開放授權條款第 1 版。App 下載後驗章，只在手機上比對：訊息裡有政府澄清過的說法時標黃框「建議查證」，不判定為假訊息。
 
-由 `.github/workflows/gov_rumors.yml` 每週一自動執行 `scripts/build_gov_rumors.py` 重新整理，內容有變才提交並簽章；某個來源抓不到時沿用上次的資料。也可以在 Actions 頁手動執行。
+由 `.github/workflows/gov_rumors.yml` 每週一自動執行 `scripts/build_gov_rumors.py` 重新整理，內容有變時，經維護者核准才簽章並提交；某個來源抓不到時沿用上次的資料。也可以在 Actions 頁手動執行。
 
 ## PRIVACY.md：隱私權政策
 
@@ -42,7 +42,10 @@ App 內「隱私與關於」的免責聲明連到這份文件。設定精靈第�
 
 更新流程有兩種：
 
-1. **自動簽章（建議）**：在 Settings → Secrets and variables → Actions 新增祕密 `SIGNING_KEY`，內容是私鑰 PEM 全文。之後直接在 GitHub 網頁改 tsv、調大 version，`.github/workflows/sign.yml` 會自動簽好並提交 `.sig`。
+1. **核准後簽章（建議）**：在 GitHub 改 tsv、調大 version 並合併到 `main` 後，`.github/workflows/sign.yml` 會列出改了什麼並暫停。維護者到 Actions 頁打開那次執行，看過內容後按 Review deployments → Approve and deploy，才會簽章並提交 `.sig`。核准前 App 會繼續用手機上的舊版。每週的政府闢謠更新也一樣要核准。
+   - 私鑰放在 Settings → Environments → `signing` 的環境祕密 `SIGNING_KEY`（PEM 全文），並設定 Required reviewers、只允許 `main` 分支。**不要**放在 Actions 的儲存庫祕密，否則不經核准也讀得到。
+   - 測試設定：Actions → sign lists → Run workflow，勾選 test_key，只檢查核准流程和私鑰，不改檔案。
+   - `signing_public.pem` 是 App 內建的公鑰，用來檢查簽章，可以公開。
 2. **自己簽**：修改 tsv → 調大 version → `sh sign_official_list.sh 私鑰.pem 檔名.tsv` → 兩個檔案一起上傳。
 
 ## 回報錯誤
@@ -55,7 +58,7 @@ App（0.9.40 起）在規則判斷的灰色地帶用來複判的文字分類器�
 
 - App 每天檢查一次，必須有正確的 `classifier.bin.sig` 簽章、格式正確、版本比手機上的新，並通過內建的明顯案例自我檢查才採用；失敗時繼續用 App 內建版。
 - 訓練程式與資料在 App 原始碼的 `training/`（`train.py` 會輸出新的 `classifier.bin`）。訓練資料含 Cofacts 開放資料：This data by Cofacts message reporting chatbot and crowd-sourced fact-checking community is licensed under CC BY-SA 4.0.
-- 換模型：用 `MODEL_VERSION=yyyymmdd python train.py` 重新訓練，把產生的 `classifier.bin` 放到這裡；有設定 `SIGNING_KEY` 時會自動簽章，否則用 `sh sign_official_list.sh 私鑰.pem classifier.bin`。
+- 換模型：用 `MODEL_VERSION=yyyymmdd python train.py` 重新訓練，把產生的 `classifier.bin` 放到這裡；核准後會簽章，也可以自己用 `sh sign_official_list.sh 私鑰.pem classifier.bin`。
 
 ## 支持這個專案
 
